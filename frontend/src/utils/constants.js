@@ -1,0 +1,12 @@
+export const ROLES = {
+  ADMIN: 'ADMIN',
+  OWNER: 'OWNER',
+  CUSTOMER: 'CUSTOMER',
+}
+
+export const RES_STATUS = {
+  PENDING: 'PENDING',
+  CONFIRMED: 'CONFIRMED',
+  CANCELED: 'CANCELED',
+  SEATED: 'SEATED',
+}
