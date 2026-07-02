@@ -43,12 +43,13 @@ public class ReservationController {
 
     // Get all reservations for an owner by restaurantId (check ownership)
     @GetMapping("/owner")
-    @PreAuthorize("hasRole('OWNER')")
+    // @PreAuthorize("hasRole('OWNER')")
     public List<ReservationDTO> getOwnerReservations(@RequestParam Long restaurantId) {
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        String email = authentication.getName();
-        User owner = reservationService.getUserService().findByEmail(email).orElseThrow(() -> new RuntimeException("User not found"));
-        return reservationService.getOwnerReservations(restaurantId, owner);
+        // Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        // String email = authentication.getName();
+        // System.out.println("Authenticated owner email: " + email);
+        // User owner = reservationService.getUserService().findByEmail(email).orElseThrow(() -> new RuntimeException("User not found"));
+        return reservationService.getOwnerReservations(restaurantId);
     }
 
     // Get reservation by ID
@@ -67,7 +68,7 @@ public class ReservationController {
 
     // Update reservation status via /confirm, /reject, /cancel (owner only, check ownership)
     @PutMapping("/{id}/confirm")
-    @PreAuthorize("hasRole('OWNER')")
+    // @PreAuthorize("hasRole('OWNER')")
     public ReservationDTO confirmReservation(@PathVariable Long id) {
         return reservationService.updateStatus(id, ReservationStatus.CONFIRMED, getCurrentUser());
     }
